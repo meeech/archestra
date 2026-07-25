@@ -1,0 +1,112 @@
+{
+  "name": "circleci__remote-mcp",
+  "display_name": "CircleCI",
+  "icon": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMzQzNDM0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q2lyY2xlQ0k8L3RpdGxlPjxwYXRoIGQ9Ik04Ljk2MyAxMmMwLTEuNTg0IDEuMjg0LTIuODU1IDIuODU1LTIuODU1IDEuNTcyIDAgMi44NTYgMS4yODQgMi44NTYgMi44NTUgMCAxLjU3Mi0xLjI4NCAyLjg1Ni0yLjg1NiAyLjg1Ni0xLjU3IDAtMi44NTUtMS4yODQtMi44NTUtMi44NTZ6bTIuODU1LTEyQzYuMjE1IDAgMS41MjIgMy44NC4xOSA5LjAyNWMtLjAxLjAzNi0uMDEuMDctLjAxLjEyIDAgLjMxMy4yNTIuNTc2LjU3NS41NzZINS41OWMuMjMgMCAuNDMzLS4xMy41MTctLjMzMy45OTctMi4xNiAzLjE4LTMuNjcyIDUuNzEyLTMuNjcyIDMuNDY2IDAgNi4yODYgMi44MiA2LjI4NiA2LjI4NyAwIDMuNDctMi44MiA2LjI5LTYuMjkgNi4yOS0yLjUzIDAtNC43MTQtMS41LTUuNzEtMy42NzMtLjA5Ny0uMTktLjI5LS4zMzYtLjUxNy0uMzM2SC43NTVjLS4zMTIgMC0uNTc1LjI1My0uNTc1LjU3NiAwIC4wMzcuMDE0LjA3Mi4wMTQuMTJDMS41MTQgMjAuMTYgNi4yMTQgMjQgMTEuODE4IDI0YzYuNjI0IDAgMTItNS4zNzUgMTItMTIgMC02LjYyMy01LjM3Ni0xMi0xMi0xMnoiLz48L3N2Zz4=",
+  "description": "CircleCI's hosted remote MCP server: inspect runs, workflows, jobs, logs, test results, and artifacts, rerun or cancel workflows, and export organization usage data.",
+  "long_description": "The CircleCI remote MCP server exposes read access to CI state plus a small set of write actions over streamable HTTP at https://mcp.circleci.com/v1/mcp. Tools chain by id — list_runs yields run ids, which feed list_workflows, then list_jobs, then get_job / get_job_logs / list_job_tests / list_artifacts — which is the path from a failing pipeline to the log output that explains it. Write actions are limited to rerun_workflow (optionally from failed jobs only) and cancel_workflow. Authentication is OAuth 2.1 against https://app.circleci.com with dynamic client registration and PKCE (S256); the server advertises OAuth protected-resource metadata, so no client id needs to be pre-provisioned. Access is scoped to whatever the authenticated CircleCI user can already see.",
+  "author": {
+    "name": "CircleCI",
+    "url": "https://circleci.com/"
+  },
+  "homepage": "https://circleci.com/",
+  "documentation": "https://circleci.com/product/mcp/",
+  "support": "https://support.circleci.com/hc",
+  "oauth_config": {
+    "name": "CircleCI MCP",
+    "server_url": "https://mcp.circleci.com/v1/mcp",
+    "client_id": "",
+    "redirect_uris": ["http://localhost:3118/callback"],
+    "scopes": [],
+    "description": "CircleCI MCP Server (dynamic registration)",
+    "default_scopes": [],
+    "supports_resource_metadata": true
+  },
+  "tools": [
+    {
+      "name": "hello",
+      "description": "Verify connectivity to the CircleCI MCP server and identify the authenticated user"
+    },
+    {
+      "name": "list_runs",
+      "description": "List runs for a project (slug or UUID), or the authenticated user's own runs across all projects, optionally filtered by branch or pipeline status"
+    },
+    {
+      "name": "get_run",
+      "description": "Fetch a single run by UUID: phase, outcome, VCS details, and any config errors"
+    },
+    {
+      "name": "list_workflows",
+      "description": "List the workflows belonging to a run"
+    },
+    {
+      "name": "get_workflow",
+      "description": "Fetch a single workflow by UUID: name, phase, and outcome"
+    },
+    {
+      "name": "list_jobs",
+      "description": "List the jobs belonging to a workflow"
+    },
+    {
+      "name": "get_job",
+      "description": "Fetch a single job by UUID, including per-step detail and each step's exit code"
+    },
+    {
+      "name": "get_job_logs",
+      "description": "Fetch a job's step output, reading the failed steps by default, with plain-text rendering and tail_lines support"
+    },
+    {
+      "name": "list_job_tests",
+      "description": "List a job's test results, returning only failing tests by default, with filtering by result, name, or classname"
+    },
+    {
+      "name": "list_artifacts",
+      "description": "List the artifacts a job produced, each with its path and a download URL"
+    },
+    {
+      "name": "rerun_workflow",
+      "description": "Rerun a workflow, either from the start or only from its failed jobs"
+    },
+    {
+      "name": "cancel_workflow",
+      "description": "Cancel a running workflow (asynchronous — acceptance is not completion)"
+    },
+    {
+      "name": "download_usage_data",
+      "description": "Export an organization's usage data as CSV over a window of up to 31 days (two-phase: start, then poll for download URLs)"
+    }
+  ],
+  "prompts": [],
+  "keywords": [
+    "circleci",
+    "ci-cd",
+    "devops",
+    "pipelines",
+    "build-failures",
+    "flaky-tests",
+    "logs",
+    "artifacts"
+  ],
+  "user_config": {},
+  "readme": null,
+  "category": "Development",
+  "quality_score": 85,
+  "archestra_config": {
+    "client_config_permutations": null,
+    "oauth": {
+      "provider": null,
+      "required": true
+    },
+    "works_in_archestra": true
+  },
+  "framework": null,
+  "last_scraped_at": "2026-07-25T13:33:59.000Z",
+  "evaluation_model": null,
+  "raw_dependencies": null,
+  "server": {
+    "type": "remote",
+    "url": "https://mcp.circleci.com/v1/mcp",
+    "docs_url": "https://circleci.com/product/mcp/"
+  },
+  "github_info": null,
+  "programming_language": null
+}

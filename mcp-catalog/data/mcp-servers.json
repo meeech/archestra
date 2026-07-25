@@ -34,6 +34,7 @@
   "https://windmill.dev/api/mcp/gateway",
   "https://mcp.posthog.com/mcp",
   "https://mcp.xmemory.ai",
+  "https://mcp.circleci.com/v1/mcp",
   "https://github.com/Linked-API/linkedapi-mcp",
   "https://github.com/duaraghav8/MCPJungle",
   "https://github.com/glenngillen/mcpmcp-server",
